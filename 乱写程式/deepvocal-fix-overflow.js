@@ -19,13 +19,13 @@ for (let file of files) {
         depth = 64;
     } else {
         throw '不支援的档案';
-    };
+    }
 
     delete wav.fact;
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let data = wav.data;
     let channel = fmt.nChannels;
@@ -42,11 +42,11 @@ for (let file of files) {
                 let diff = curr - last;
                 if (Math.abs(diff) > 1.75) {
                     data.writeFloatLE(curr - Math.sign(diff) * 2, offset);
-                };
+                }
                 offset += 4;
                 count += 1;
-            };
-        };
+            }
+        }
     } else if (depth === 64) {
         while (offset < data.length) {
             let count = 0;
@@ -56,13 +56,13 @@ for (let file of files) {
                 let diff = curr - last;
                 if (Math.abs(diff) > 1.75) {
                     data.writeDoubleLE(curr - Math.sign(diff) * 2, offset);
-                };
+                }
                 offset += 8;
                 count += 1;
-            };
-        };
-    };
+            }
+        }
+    }
 
     wav = writeWAV(wav);
     fs.writeFileSync(`${file}-fixed.wav`, wav);
-};
+}

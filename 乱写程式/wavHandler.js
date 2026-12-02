@@ -18,11 +18,11 @@ const parseChunks = (buf) => {
         } else {
             chunks[chunkID] = data;
             chunks.order.push(chunkID);
-        };
+        }
         if (chunkSize % 2 === 1) {
             offset += 1;
-        };
-    };
+        }
+    }
     return chunks;
 };
 
@@ -30,12 +30,12 @@ const parseWAV = (buf) => {
     let FourCC = buf.slice(0, 4).toString();
     if (FourCC !== 'RIFF') {
         throw '档案非 RIFF';
-    };
+    }
     let fileSize = buf.readUInt32LE(4, 8);
     let fileType = buf.slice(8, 12).toString();
     if (fileType !== 'WAVE') {
         throw '档案非 WAVE';
-    };
+    }
     let chunks = parseChunks(buf.slice(12, fileSize + 8));
     return chunks;
 };
@@ -55,7 +55,7 @@ const parseFmt = (buf) => {
         if (cbSize + 18 !== buf.length) {
             cbSize = buf.length - 18;
             console.warn('发现错误的 cbSize，已重置');
-        };
+        }
         if (cbSize >= 22) {
             let extra = buf.slice(18, cbSize + 18);
             let samples = extra.slice(0, cbSize - 20);
@@ -64,11 +64,11 @@ const parseFmt = (buf) => {
             while (offset < samples.length) {
                 fmt.extra[union[offset / 2]] = samples.readUInt16LE(offset);
                 offset += 2;
-            };
+            }
             fmt.extra.dwChannelMask = extra.readUInt32LE(cbSize - 20);
             fmt.extra.subFormat = extra.slice(cbSize - 16, cbSize).toString('hex');
-        };
-    };
+        }
+    }
     return fmt;
 };
 
@@ -84,8 +84,8 @@ const writeChunks = (obj) => {
         chunks.push(buf, data);
         if (chunkSize % 2 === 1) {
             chunks.push(Buffer.alloc(1));
-        };
-    };
+        }
+    }
     return Buffer.concat(chunks);
 };
 
@@ -118,13 +118,13 @@ const writeFmt = (obj) => {
                 if (obj.extra[sample] !== undefined) {
                     extra.writeUInt16LE(obj.extra[sample], offset);
                     offset += 2;
-                };
-            };
+                }
+            }
             extra.writeUInt32LE(obj.extra.dwChannelMask, offset);
             Buffer.from(obj.extra.subFormat, 'hex').copy(extra, offset + 4, 0, 16);
-        };
+        }
         fmt = Buffer.concat([fmt, cbSizeBuf, extra]);
-    };
+    }
     return fmt;
 };
 

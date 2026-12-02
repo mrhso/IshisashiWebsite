@@ -22,8 +22,8 @@ const main = async () => {
             if (parseInt(RootUID) % 2 === 0) {
                 for (let [from, to] of drm) {
                     data = data.replace(new RegExp(from, 'gu'), to);
-                };
-            };
+                }
+            }
             // 龟头球：犬科动物的一种构造
             // 不知怎么想到了这词
             // 因为有些词的 HW 是空的，就用这个标记以便后续填充
@@ -39,14 +39,14 @@ const main = async () => {
             .replace(/<img src="(.*?)".*?>/gu, (_, name) => {
                 if (img2chr.has(name.toLowerCase())) {
                     return img2chr.get(name.toLowerCase());
-                };
+                }
                 return _;
             })
             .replace(/<img src="(.*?)"/gu, '<img src="images/$1"');
             str += `${text}\r\n${html}\r\n</>\r\n`;
-        };
+        }
         db.close();
-    };
+    }
 
     fs.writeFileSync(`./dict.txt`, Buffer.from(str));
 };

@@ -16,14 +16,14 @@ const av2bv = (av) => {
     let num = av;
     if (Object.prototype.toString.call(num) === '[object String]') {
         num = parseInt(num.replace(/^[Aa][Vv]/u, ''));
-    };
+    }
     if (Object.prototype.toString.call(num) !== '[object BigInt]' && !Number.isInteger(num)) {
         throw err;
-    };
+    }
     num = BigInt(num);
     if (num < rangeLeft || num >= rangeRight) {
         throw err;
-    };
+    }
 
     num = num + rangeRight ^ xor;
     let result = [...'BV1000000000'];
@@ -32,7 +32,7 @@ const av2bv = (av) => {
         result[i] = table[Number(num % base)];
         num /= base;
         i -= 1;
-    };
+    }
 
     [result[3], result[9]] = [result[9], result[3]];
     [result[4], result[7]] = [result[7], result[4]];
@@ -52,10 +52,10 @@ const bv2av = (bv) => {
         str = `BV1${bv}`;
     } else {
         throw err;
-    };
+    }
     if (!str.match(/^[Bb][Vv]1[FcwAPNKTMug3GV5Lj7EJnHpWsx4tb8haYeviqBz6rkCy12mUSDQX9RdoZf]{9}$/u)) {
         throw err;
-    };
+    }
     str = [...str];
 
     [str[3], str[9]] = [str[9], str[3]];
@@ -67,17 +67,17 @@ const bv2av = (bv) => {
         result *= base;
         result += BigInt(table.indexOf(str[i]));
         i += 1;
-    };
+    }
 
     if (result < rangeRight || result >= rangeRight * 2n) {
         throw err;
-    };
+    }
 
     result = result - rangeRight ^ xor;
 
     if (result < rangeLeft) {
         throw err;
-    };
+    }
 
     return `av${result}`;
 };

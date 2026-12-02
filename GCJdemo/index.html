@@ -259,67 +259,67 @@ var coordInfo = {
 	'S': [-1, 'lat'],
 	'E': [+1, 'lon'],
 	'W': [-1, 'lon'],
-}
+};
 
 var coordBack = {
 	'+lat': 'N',
 	'-lat': 'S',
 	'+lon': 'E',
 	'-lon': 'W',
-}
+};
 
 const round = (num, pow) => (pow === undefined || pow === null || pow === false) ? num : Math.sign(num) * Math.round(Math.abs(num) * Number(`1e${pow}`)) / Number(`1e${pow}`);
 
 function dmsToDec(d, m, s, hemisphere = 'N', type = '') {
 	if (type !== '') {
 		if (coordInfo[hemisphere][1] !== type) {
-			throw new RangeError('' + hemisphere + ' ' + type)
+			throw new RangeError('' + hemisphere + ' ' + type);
 		}
 	}
-	return coordInfo[hemisphere][0] * round((+d) + (+m)/60 + (+s)/3600, 8)
+	return coordInfo[hemisphere][0] * round((+d) + (+m)/60 + (+s)/3600, 8);
 }
 
 function decToDms(dec, type) {
-	var sign = (+dec) >= 0 ? 1 : -1
-	var hemi = coordBack[(sign == -1 ? '-' : '+') + type]
+	var sign = (+dec) >= 0 ? 1 : -1;
+	var hemi = coordBack[(sign == -1 ? '-' : '+') + type];
 	
-	dec *= sign
-	var d = Math.floor(dec)
-	var m = Math.floor((dec-d)*60)
-	var s = round((dec-d-m/60)*3600, 4)
+	dec *= sign;
+	var d = Math.floor(dec);
+	var m = Math.floor((dec-d)*60);
+	var s = round((dec-d-m/60)*3600, 4);
 	
-	return [d, m, s, hemi]
+	return [d, m, s, hemi];
 }
 
 // TODO refactor
 // link back to the referrer if we can recognize it
 var relink = function(lat, lon, ref) {
   try {
-    var uref = new URL(ref)
+    var uref = new URL(ref);
   } catch (e) {
-    return
+    return;
   }
 
   if (uref.hostname == "tools.wmflabs.org" &&
       uref.pathname.startsWith("/geohack")) {
-    var uparams = new URLSearchParams(uref.search.slice(1))
-    var uparam = uparams.get("params").split('_')
-    uparam[0] = Math.abs(lat)
-    uparam[1] = coordBack[(+lat < 0 ? '-' : '+') + 'lat']
-    uparam[2] = Math.abs(lon)
-    uparam[3] = coordBack[(+lon < 0 ? '-' : '+') + 'lon']
-    uparams.set("params", uparam.join('_'))
-    uref.search = uparams.toString()
-    return uref
+    var uparams = new URLSearchParams(uref.search.slice(1));
+    var uparam = uparams.get("params").split('_');
+    uparam[0] = Math.abs(lat);
+    uparam[1] = coordBack[(+lat < 0 ? '-' : '+') + 'lat'];
+    uparam[2] = Math.abs(lon);
+    uparam[3] = coordBack[(+lon < 0 ? '-' : '+') + 'lon'];
+    uparams.set("params", uparam.join('_'));
+    uref.search = uparams.toString();
+    return uref;
   }
-}
+};
 
 // hooks
-var inputs = document.getElementById('inputc')
+var inputs = document.getElementById('inputc');
 function updFromDeg (ev) {
   if (ev.target.value === '')
     return;
-  var type = ev.target.name
+  var type = ev.target.name;
   var dmsh = [
     inputs['d'+type],
     inputs['m'+type],
@@ -331,33 +331,33 @@ function updFromDeg (ev) {
     dmsh[1].value,
     dmsh[2].value,
     dmsh[3].value,
-  ] = decToDms(+ev.target.value, type)
+  ] = decToDms(+ev.target.value, type);
 }
 function updFromDms (ev) {
   if (ev.target.value === '')
     return;
-  var type = ev.target.name.substring(1)
+  var type = ev.target.name.substring(1);
   inputs[type].value = dmsToDec(
     inputs['d'+type].value,
     inputs['m'+type].value,
     inputs['s'+type].value,
     inputs['h'+type].value,
     type
-  )
-}; // <- happy edge
+  );
+} // <- happy edge
 
 // note: make edge happy:
 // * make an array for a iterator in Edge
 // * Don't use spread or Edge freaks out
 for (let i of Array.from(inputs.querySelectorAll('#deg-in input')))
-  i.onchange = updFromDeg
+  i.onchange = updFromDeg;
 
 for (let i of Array.from(inputs.querySelectorAll('#dms-in input, #dms-in select')))
-  i.onchange = updFromDms
+  i.onchange = updFromDms;
 
 // handler..
-var a_perm = document.getElementById('permalink')
-var baseurl = a_perm.href
+var a_perm = document.getElementById('permalink');
+var baseurl = a_perm.href;
 let tmap, amap, bmap, qmap;
 let gpsHandler;
 let tmapMarker, amapMarker, bmapMarker, qmapMarker;
@@ -374,7 +374,7 @@ const getCoordsType = (map) => {
       return 2;
     } else if (map === 'qmap') {
       return 1;
-    };
+    }
   // HKSAR / Macao
   } else if (document.getElementById('map').region[1].checked) {
     if (map === 'tmap') {
@@ -385,7 +385,7 @@ const getCoordsType = (map) => {
       return 2;
     } else if (map === 'qmap') {
       return 1;
-    };
+    }
   // Taiwan
   } else if (document.getElementById('map').region[2].checked) {
     if (map === 'tmap') {
@@ -395,7 +395,7 @@ const getCoordsType = (map) => {
         return 0;
       } else if (document.getElementById('map').mapType[1].checked || document.getElementById('map').mapType[2].checked) {
         return 1;
-      };
+      }
     } else if (map === 'bmap') {
       return 2;
     } else if (map === 'qmap') {
@@ -403,8 +403,8 @@ const getCoordsType = (map) => {
         return 0;
       } else if (document.getElementById('map').mapType[1].checked || document.getElementById('map').mapType[2].checked) {
         return 1;
-      };
-    };
+      }
+    }
   // Penghu / Lienchiang (ROC)
   } else if (document.getElementById('map').region[3].checked) {
     if (map === 'tmap') {
@@ -418,8 +418,8 @@ const getCoordsType = (map) => {
         return 0;
       } else if (document.getElementById('map').mapType[1].checked || document.getElementById('map').mapType[2].checked) {
         return 1;
-      };
-    };
+      }
+    }
   // Kinmen
   } else if (document.getElementById('map').region[4].checked) {
     if (map === 'tmap') {
@@ -430,11 +430,11 @@ const getCoordsType = (map) => {
       return 2;
     } else if (map === 'qmap') {
       return 1;
-    };
+    }
   // Other
   } else if (document.getElementById('map').region[5].checked) {
     return 0;
-  };
+  }
 };
 const tmapClick = (e) => {
   inputs.lat.value = e.lnglat.getLat().toString();
@@ -470,8 +470,8 @@ const qmapClick = (e) => {
 };
 function fill_output() {
   // Edge shit
-  a_perm = a_perm || document.getElementById('permalink')
-  baseurl = baseurl || a_perm.href
+  a_perm = a_perm || document.getElementById('permalink');
+  baseurl = baseurl || a_perm.href;
   // end Edge
   var fnames = {
     dgcj: 'gcj_wgs',
@@ -480,7 +480,7 @@ function fill_output() {
     ebd: 'wgs_bd',
     bgcj: 'bd_gcj',
     bbd: 'gcj_bd',
-  }
+  };
   let gps = inputs.gps.checked;
   if (gps && !gpsHandler) {
     gpsHandler = navigator.geolocation.watchPosition((position) => {
@@ -494,31 +494,31 @@ function fill_output() {
   } else if (!gps && gpsHandler) {
     navigator.geolocation.clearWatch(gpsHandler);
     gpsHandler = undefined;
-  };
+  }
   var incoords = {
     lat: +inputs.lat.value,
     lon: +inputs.lon.value,
-  }
-  console.log(incoords)
+  };
+  console.log(incoords);
 
   var coordToHtml = function(c) {
-    var lat = round(c.lat, 8).toFixed(8)
-    var lon = round(c.lon, 8).toFixed(8)
-    var ret = '(' + lat + ', ' + lon + ')'
-    var relinked = relink(lat, lon, document.referrer)
+    var lat = round(c.lat, 8).toFixed(8);
+    var lon = round(c.lon, 8).toFixed(8);
+    var ret = '(' + lat + ', ' + lon + ')';
+    var relinked = relink(lat, lon, document.referrer);
     if (relinked) {
-      var a_boi = document.createElement("a")
-      a_boi.innerText = ret
-      a_boi.href = relinked
-      ret = a_boi.outerHTML
+      var a_boi = document.createElement("a");
+      a_boi.innerText = ret;
+      a_boi.href = relinked;
+      ret = a_boi.outerHTML;
     }
-    ret += '<br/>'
+    ret += '<br/>';
     
-    var dms = decToDms(lat, 'lat')
-    ret += dms[0] + '°' + dms[1] + '′' + dms[2] + '″&nbsp;' + dms[3] + ', '
-    dms = decToDms(lon, 'lon')
-    return ret + dms[0] + '°' + dms[1] + '′' + dms[2] + '″ ' + dms[3]
-  }
+    var dms = decToDms(lat, 'lat');
+    ret += dms[0] + '°' + dms[1] + '′' + dms[2] + '″&nbsp;' + dms[3] + ', ';
+    dms = decToDms(lon, 'lon');
+    return ret + dms[0] + '°' + dms[1] + '′' + dms[2] + '″ ' + dms[3];
+  };
   
   let bored = inputs.bored.checked;
   if (bored) {
@@ -535,25 +535,25 @@ function fill_output() {
     document.getElementById('dgcj').childNodes[0].style.background = 'PaleGreen';
     document.getElementById('dbd').childNodes[0].style.background = 'PaleGreen';
     document.getElementById('bgcj').childNodes[0].style.background = 'PaleGreen';
-  };
+  }
   let eps = +inputs.eps.value;
   let maxTimes = +inputs.maxTimes.value;
   let inputRound = inputs.inputRoundBoolean.checked && +inputs.inputRoundNumber.value;
   let outputRound = inputs.outputRoundBoolean.checked && +inputs.outputRoundNumber.value;
   let delta = IshisashiMap.deltaTest(incoords, bored, eps, maxTimes, inputRound, outputRound);
   for (var i in fnames) {
-    var row = document.getElementById(i)
-    var get = delta[fnames[i]]
-    var out = Array.from(row.childNodes).slice(1)
+    var row = document.getElementById(i);
+    var get = delta[fnames[i]];
+    var out = Array.from(row.childNodes).slice(1);
     
-    var res = get[0]
-    var dObfs = get[2]
-    var dRoundtrip = get[3]
-    out[0].innerHTML = coordToHtml(res)
-    out[1].innerText = dObfs.toExponential()
-    out[2].innerText = dRoundtrip.toExponential()
+    var res = get[0];
+    var dObfs = get[2];
+    var dRoundtrip = get[3];
+    out[0].innerHTML = coordToHtml(res);
+    out[1].innerText = dObfs.toExponential();
+    out[2].innerText = dRoundtrip.toExponential();
   }
-  a_perm.href = baseurl + '?lat=' + incoords.lat + '&lon=' + incoords.lon // + '#output'
+  a_perm.href = baseurl + '?lat=' + incoords.lat + '&lon=' + incoords.lon; // + '#output'
 
   let clickEvent = document.getElementById('map').clickEvent.checked;
   if (clickEvent && !eventHandler) {
@@ -569,7 +569,7 @@ function fill_output() {
     qq.maps.event.removeListener(qmapEvent);
     qmapEvent = undefined;
     eventHandler = undefined;
-  };
+  }
 
   if (document.getElementById('map').mapType[0].checked && mapType !== 0) {
     tmap.setMapType(TMAP_NORMAL_MAP);
@@ -589,7 +589,7 @@ function fill_output() {
     bmap.setMapType(BMAP_HYBRID_MAP);
     qmap.setMapTypeId(qq.maps.MapTypeId.HYBRID);
     mapType = 2;
-  };
+  }
 
   let wgs, gcj, bd;
   if (document.getElementById('map').coordsType[0].checked) {
@@ -604,7 +604,7 @@ function fill_output() {
     wgs = delta.bd_wgs[0];
     gcj = delta.bd_gcj[0];
     bd = delta.raw[0];
-  };
+  }
 
   let coordsTypes = [wgs, gcj, bd];
   let tmapCoords = coordsTypes[getCoordsType('tmap')];
@@ -627,40 +627,40 @@ function fill_output() {
   document.getElementById('bmapText').innerText = `百度地图 ${coordsTypeNames[getCoordsType('bmap')]}`;
   document.getElementById('qmapText').innerText = `腾讯地图 ${coordsTypeNames[getCoordsType('qmap')]}`;
 
-  return false
+  return false;
 }
 
 /// *** polyfill handling *** ///
 
 // https://philipwalton.com/articles/loading-polyfills-only-when-needed/
 function loadScript(src, done) {
-  var js = document.createElement('script')
-  js.src = src
+  var js = document.createElement('script');
+  js.src = src;
   js.onload = function() {
-    done()
-  }
+    done();
+  };
   js.onerror = function() {
-    done(new Error('Failed to load script ' + src))
-  }
-  document.head.appendChild(js)
+    done(new Error('Failed to load script ' + src));
+  };
+  document.head.appendChild(js);
 }
 /// ^^^ polyfill handling ^^^ ///
 
 function __from_query() {
   function qe(s, d) {
-    return s ? s : d
+    return s ? s : d;
   }
   try {
-    let params = new URLSearchParams(location.search.slice(1))
-    inputs.lat.value = qe(params.get('lat'), inputs.lat.value)
-    inputs.lon.value = qe(params.get('lon'), inputs.lon.value)
+    let params = new URLSearchParams(location.search.slice(1));
+    inputs.lat.value = qe(params.get('lat'), inputs.lat.value);
+    inputs.lon.value = qe(params.get('lon'), inputs.lon.value);
     // trigger a dms update
-    var event = new Event("change")
+    var event = new Event("change");
     for (let i of  Array.from(inputs.querySelectorAll('#deg-in input')))
-      i.dispatchEvent(event)
+      i.dispatchEvent(event);
   }
   catch (e) {
-    console.error(e)
+    console.error(e);
   }
   tmap = new T.Map('tmapDiv');
   tmap.centerAndZoom(new T.LngLat(+inputs.lon.value, +inputs.lat.value), 12);
@@ -677,26 +677,26 @@ function __from_query() {
   qmap = new qq.maps.Map('qmapDiv', { center: new qq.maps.LatLng(+inputs.lat.value, +inputs.lon.value), zoom: 12 });
   qmapMarker = new qq.maps.Marker({ position: new qq.maps.LatLng(+inputs.lat.value, +inputs.lon.value), map: qmap });
   mapType = 0;
-  return fill_output()
+  return fill_output();
 }
 
 function from_query() {
   if (typeof URLSearchParams !== 'undefined') {
-    return __from_query()
+    return __from_query();
   } else {
   // https://github.com/WebReflection/url-search-params
-    loadScript("https://cdn.rawgit.com/WebReflection/url-search-params/774ee42/build/url-search-params.js", __from_query)
+    loadScript("https://cdn.rawgit.com/WebReflection/url-search-params/774ee42/build/url-search-params.js", __from_query);
   }
 }
 
 function toggle(id) {
-  var el = document.getElementById(id)
+  var el = document.getElementById(id);
   if (el.style.display !== 'none')
-    el.style.display = 'none'
+    el.style.display = 'none';
   else
-    el.style.display = ''
+    el.style.display = '';
 }
-console.log('syntax looks right')
+console.log('syntax looks right');
 </script>
 
 </body>

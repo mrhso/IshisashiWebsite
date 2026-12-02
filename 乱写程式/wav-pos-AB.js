@@ -13,13 +13,13 @@ for (let file of files) {
 
     if (!(fmt.wFormatTag === 1 || fmt.wFormatTag === 65534 && fmt.extra.subFormat === '0100000000001000800000aa00389b71' || fmt.wFormatTag === 3 || fmt.wFormatTag === 65534 && fmt.extra.subFormat === '0300000000001000800000aa00389b71')) {
         throw '不支援的档案';
-    };
+    }
 
     delete wav.fact;
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let block = fmt.nBlockAlign;
     let loop = pos.readUInt32LE() * block;
@@ -37,4 +37,4 @@ for (let file of files) {
     wav1.data = data1;
     wav1 = writeWAV(wav1);
     fs.writeFileSync(`${file}-1.wav`, wav1);
-};
+}

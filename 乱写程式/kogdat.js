@@ -5,7 +5,7 @@ const buf2bin = (buf) => {
     let str = '';
     for (let b of buf) {
         str += b.toString(2).padStart(8, '0');
-    };
+    }
     return str;
 };
 
@@ -15,7 +15,7 @@ const bin2buf = (str) => {
     while (offset < str.length) {
         arr.push(parseInt(str.slice(offset, offset + 8), 2));
         offset += 8;
-    };
+    }
     return Buffer.from(arr);
 };
 
@@ -29,7 +29,7 @@ const readInts = (str, count, offset = 0) => {
         arr.push(num);
         offset += bits;
         nums += 1;
-    };
+    }
     return [arr, offset];
 };
 
@@ -55,7 +55,7 @@ const writeInt = (num) => {
         let buf = Buffer.alloc(4);
         buf.writeUInt32BE(num);
         str += buf2bin(buf);
-    };
+    }
     return str;
 };
 
@@ -63,7 +63,7 @@ const getChecksum = (buf) => {
     let checksum = 0;
     for (let b of buf) {
         checksum += b;
-    };
+    }
     return checksum;
 };
 
@@ -71,7 +71,7 @@ const parseDAT = (buf) => {
     let magic = buf.slice(0, 4).toString();
     if (magic !== 'PBG3') {
         throw '档案非 PBG3 DAT';
-    };
+    }
 
     // 考虑到档头最多 100 位元，就不读整个档案了
     // 实际上未满 13 位元组会在后面补 0
@@ -93,13 +93,13 @@ const parseDAT = (buf) => {
             } else {
                 name += str;
                 offset += 8;
-            };
-        };
+            }
+        }
         name = bin2buf(name).toString();
         let chunk = { unknown1, unknown2, checksum, start, size, name };
         tmp.push(chunk);
         index += 1;
-    };
+    }
 
     let chunks = [];
     tmp.forEach((value, index) => {
@@ -108,7 +108,7 @@ const parseDAT = (buf) => {
         let data = buf.slice(start, end);
         if (getChecksum(data) !== checksum) {
             throw '校验未通过';
-        };
+        }
         let chunk = { unknown1, unknown2, size, name, data };
         chunks.push(chunk);
     });
@@ -132,7 +132,7 @@ const writeDAT = (arr) => {
         start += chunk.data.length;
         fileInfo += writeInt(chunk.size);
         fileInfo += buf2bin(Buffer.from(`${chunk.name}\0`));
-    };
+    }
     let infoLen = Math.ceil(fileInfo.length / 8) * 8;
     fileInfo = bin2buf(fileInfo.padEnd(infoLen, '0'));
 

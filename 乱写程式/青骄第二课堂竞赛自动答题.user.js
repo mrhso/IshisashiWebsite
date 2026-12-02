@@ -423,7 +423,7 @@
         let length = document.getElementsByClassName('ant-btn').length;
         if (document.getElementsByClassName('ant-btn')[length - 1]) {
             document.getElementsByClassName('ant-btn')[length - 1].click();
-        };
+        }
     };
 
     const answer = () => {
@@ -438,16 +438,16 @@
                     // 比方说 ACD 就是 13
                     if (document.getElementsByTagName('label')[option] && answer >> option & 1) {
                         document.getElementsByTagName('label')[option].click();
-                    };
+                    }
                     option += 1;
-                };
+                }
                 done = true;
                 break;
-            };
-        };
+            }
+        }
         if (!done) {
             alert('题库无此题。');
-        };
+        }
     };
 
     await sleep(1000);
@@ -458,7 +458,7 @@
         answer();
         await sleep(1000);
         offset += 1;
-    };
+    }
     await sleep(500 + Math.random() * 5000);
     next();
 })();

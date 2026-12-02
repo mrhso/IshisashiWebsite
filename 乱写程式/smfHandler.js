@@ -6,7 +6,7 @@ const parseVLQ = (buf) => {
     while (offset < buf.length) {
         num += (buf[offset] & 0x7F) << (buf.length - offset - 1) * 7;
         offset += 1;
-    };
+    }
     return num;
 };
 
@@ -20,7 +20,7 @@ const parseTrack = (buf) => {
         let deltaSize = 0;
         while (buf[offset + deltaSize] >> 7) {
             deltaSize += 1;
-        };
+        }
         deltaSize += 1;
         let delta = parseVLQ(buf.slice(offset, offset + deltaSize));
         offset += deltaSize;
@@ -32,7 +32,7 @@ const parseTrack = (buf) => {
             type8 = lastType;
         } else {
             offset += 1;
-        };
+        }
         event.event = [Buffer.from([type8])];
         let type4 = type8 >> 4;
         // Note Off
@@ -68,7 +68,7 @@ const parseTrack = (buf) => {
             let lengthSize = 0;
             while (buf[offset + lengthSize] >> 7) {
                 lengthSize += 1;
-            };
+            }
             lengthSize += 1;
             let length = parseVLQ(buf.slice(offset, offset + lengthSize));
             offset += lengthSize;
@@ -81,17 +81,17 @@ const parseTrack = (buf) => {
             let lengthSize = 0;
             while (buf[offset + lengthSize] >> 7) {
                 lengthSize += 1;
-            };
+            }
             lengthSize += 1;
             let length = parseVLQ(buf.slice(offset, offset + lengthSize));
             offset += lengthSize;
             event.event.push(buf.slice(offset, offset + length));
             offset += length;
-        };
+        }
         event.event = Buffer.concat(event.event);
         lastType = type8;
         events.push(event);
-    };
+    }
     return events;
 };
 
@@ -103,7 +103,7 @@ const parseTracks = (buf, ntrks) => {
         let magic = buf.slice(offset, offset + 4).toString();
         if (magic !== 'MTrk') {
             throw '数据非音轨';
-        };
+        }
         offset += 4;
         let trackSize = buf.readUInt32BE(offset);
         offset += 4;
@@ -111,7 +111,7 @@ const parseTracks = (buf, ntrks) => {
         offset += trackSize;
         tracks.push(parseTrack(track));
         num += 1;
-    };
+    }
     return tracks;
 };
 
@@ -119,7 +119,7 @@ const parseSMF = (buf) => {
     let magic = buf.slice(0, 4).toString();
     if (magic !== 'MThd') {
         throw '档案非 SMF';
-    };
+    }
     let chunks = {};
     let headerSize = buf.readUInt32BE(4, 8);
     let header = buf.slice(8, headerSize + 8);
@@ -135,9 +135,9 @@ const parseSMF = (buf) => {
             chunks.division = Math.abs(chunks.division);
         } else {
             chunks[headerInfo[offset / 2]] = header.readUInt16BE(offset);
-        };
+        }
         offset += 2;
-    };
+    }
     chunks.tracks = parseTracks(buf.slice(headerSize + 8, buf.length), ntrks);
     return chunks;
 };
@@ -146,16 +146,16 @@ const writeVLQ = (num) => {
     let buf = [];
     if (num === 0) {
         buf.push(0);
-    };
+    }
     while (num > 0) {
         buf.push(num & 0x7F);
         num >>= 7;
-    };
+    }
     let offset = 1;
     while (offset < buf.length) {
         buf[offset] += 0x80;
         offset += 1;
-    };
+    }
     buf.reverse();
     return Buffer.from(buf);
 };
@@ -180,8 +180,8 @@ const writeTrack = (arr) => {
             events.push(event.event.slice(2, event.event.length));
         } else {
             events.push(event.event);
-        };
-    };
+        }
+    }
     return Buffer.concat(events);
 };
 
@@ -194,7 +194,7 @@ const writeTracks = (arr) => {
         let buf = writeTrack(track);
         trackSize.writeUInt32BE(buf.length);
         tracks.push(magic, trackSize, buf);
-    };
+    }
     return Buffer.concat(tracks);
 };
 
@@ -219,8 +219,8 @@ const writeSMF = (obj) => {
             header.push(buf);
         } else {
             break;
-        };
-    };
+        }
+    }
     header = Buffer.concat(header);
     headerSize.writeUInt32BE(header.length);
     let tracks = writeTracks(obj.tracks);

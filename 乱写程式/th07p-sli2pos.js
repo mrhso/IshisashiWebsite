@@ -16,4 +16,4 @@ for (let file of files) {
     pos.writeUInt32LE(loop);
     pos.writeUInt32LE(end, 4);
     fs.writeFileSync(`${file}.pos`, pos);
-};
+}

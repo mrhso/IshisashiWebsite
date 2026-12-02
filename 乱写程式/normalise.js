@@ -24,7 +24,7 @@ for (let file of files) {
         depth = 64;
     } else {
         throw '不支援的档案';
-    };
+    }
 
     let data = wav.data;
     let offset = 0;
@@ -34,25 +34,25 @@ for (let file of files) {
             let get = data.readFloatLE(offset);
             if (get > max) {
                 max = get;
-            };
+            }
             if (get < min) {
                 min = get;
-            };
+            }
             offset += 4;
-        };
+        }
     } else if (depth === 64) {
         while (offset < data.length) {
             let get = data.readDoubleLE(offset);
             if (get > max) {
                 max = get;
-            };
+            }
             if (get < min) {
                 min = get;
-            };
+            }
             offset += 8;
-        };
-    };
-};
+        }
+    }
+}
 
 const getMlt = (num) => {
     // 16-bit 有符号整数的范围是 [-32768, 32767]，以定点解读对应的是 [-1, 32767 / 32768]，可见正负不对称
@@ -71,7 +71,7 @@ const getMlt = (num) => {
         return 1 / abs;
     } else {
         throw 'max 或 min 为 0';
-    };
+    }
 };
 
 // 为了防止削波当然只能取最小值
@@ -89,13 +89,13 @@ for (let file of files) {
         depth = 32;
     } else if (fmt.wFormatTag === 3 && fmt.wBitsPerSample === 64 || fmt.wFormatTag === 65534 && fmt.wBitsPerSample === 64 && fmt.extra.wValidBitsPerSample === 64 && fmt.extra.subFormat === '0300000000001000800000aa00389b71') {
         depth = 64;
-    };
+    }
 
     delete wav.fact;
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let data = wav.data;
     let offset = 0;
@@ -105,15 +105,15 @@ for (let file of files) {
             let get = data.readFloatLE(offset);
             data.writeFloatLE(get * mlt, offset);
             offset += 4;
-        };
+        }
     } else if (depth === 64) {
         while (offset < data.length) {
             let get = data.readDoubleLE(offset);
             data.writeDoubleLE(get * mlt, offset);
             offset += 8;
-        };
-    };
+        }
+    }
 
     wav = writeWAV(wav);
     fs.writeFileSync(`${file}-normalised.wav`, wav);
-};
+}

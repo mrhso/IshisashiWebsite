@@ -18,10 +18,10 @@ const roundTiesToEven = (num) => {
             return -sign * Math.round(-abs);
         } else {
             return sign * Math.round(abs);
-        };
+        }
     } else {
         return Math.round(num);
-    };
+    }
 };
 
 for (let file of files) {
@@ -36,7 +36,7 @@ for (let file of files) {
         depth = 64;
     } else {
         throw '不支援的档案';
-    };
+    }
 
     delete fmt.cbSize;
     delete fmt.extra;
@@ -48,7 +48,7 @@ for (let file of files) {
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let data = wav.data;
     let dataFixed;
@@ -57,7 +57,7 @@ for (let file of files) {
         dataFixed = Buffer.alloc(data.length / 4 * 3);
     } else if (depth === 64) {
         dataFixed = Buffer.alloc(data.length / 8 * 3);
-    };
+    }
 
     let offset = 0;
     let offsetFixed = 0;
@@ -75,11 +75,11 @@ for (let file of files) {
             } else if (numFixed < -8388608) {
                 numFixed = -8388608;
                 warnNeg = true;
-            };
+            }
             dataFixed.writeIntLE(numFixed, offsetFixed, 3);
             offset += 4;
             offsetFixed += 3;
-        };
+        }
     } else if (depth === 64) {
         while (offset < data.length) {
             let num = data.readDoubleLE(offset);
@@ -90,22 +90,22 @@ for (let file of files) {
             } else if (numFixed < -8388608) {
                 numFixed = -8388608;
                 warnNeg = true;
-            };
+            }
             dataFixed.writeIntLE(numFixed, offsetFixed, 3);
             offset += 8;
             offsetFixed += 3;
-        };
-    };
+        }
+    }
 
     if (warnPos) {
         console.warn('发生正削波');
-    };
+    }
     if (warnNeg) {
         console.warn('发生负削波');
-    };
+    }
 
     wav['fmt '] = writeFmt(fmt);
     wav.data = dataFixed;
     wav = writeWAV(wav);
     fs.writeFileSync(`${file}-fixed.wav`, wav);
-};
+}

@@ -34,7 +34,7 @@ for (let file of files) {
     fmt.push(pcmFmt);
     dat.push(data);
     offset += data.length;
-};
+}
 
 fs.writeFileSync('thbgm.fmt', Buffer.concat(fmt));
 fs.writeFileSync('thbgm.dat', Buffer.concat(dat));

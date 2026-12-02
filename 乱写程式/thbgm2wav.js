@@ -39,6 +39,6 @@ while (offset < fmt.length) {
         pos.writeUInt32LE(loop / block);
         pos.writeUInt32LE(length / block, 4);
         fs.writeFileSync(`${file.substring(0, file.length - path.extname(file).length)}.pos`, pos);
-    };
+    }
     offset += 52;
-};
+}

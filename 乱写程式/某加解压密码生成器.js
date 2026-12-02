@@ -14,6 +14,6 @@ for (let url of urls) {
     arr[arr.length - 1] = `${name}.zip${md5}`;
     let pwd = crypto.createHash('md5').update(Buffer.from(arr.join('/'))).digest('hex');
     str += `${url}\t${pwd}\r\n`;
-};
+}
 
 fs.writeFileSync(`./password.txt`, Buffer.from(str));

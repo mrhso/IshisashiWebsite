@@ -16,7 +16,7 @@ const parseDAT = (buf) => {
         t += 77;
         t %= 256;
         offset += 1;
-    };
+    }
 
     let chunks = [];
     offset = 0;
@@ -32,7 +32,7 @@ const parseDAT = (buf) => {
         offset += 4;
         let chunk = { name, data };
         chunks.push(chunk);
-    };
+    }
 
     return chunks;
 };

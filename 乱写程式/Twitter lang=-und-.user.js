@@ -20,11 +20,11 @@
                 let index = [...div.classList].findIndex((value) => value.match(/^r-/u)) + 1;
                 if (div.classList[index] !== 'r-1qd0xha') {
                     div.classList.replace(div.classList[index], 'r-1qd0xha');
-                };
+                }
                 if (div.lang !== 'und') {
                     div.lang = 'und';
-                };
-            };
+                }
+            }
         };
 
         for (let tweet of tweets) {
@@ -35,7 +35,7 @@
             processDivs(tlDivs);
             processDivs(replyDivs);
             processDivs(notificationDivs);
-        };
+        }
     });
 
     observer.observe(document.body, { attributes: true, childList: true, subtree: true });

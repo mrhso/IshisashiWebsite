@@ -14,4 +14,4 @@ for (let file of files) {
 
     let sli = `LoopStart=${loop}\r\nLoopLength=${length}\r\n`;
     fs.writeFileSync(`${file}.wav.sli`, sli);
-};
+}

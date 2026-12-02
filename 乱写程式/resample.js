@@ -21,18 +21,18 @@ for (let file of files) {
 
     if (!(fmt.wFormatTag === 3 && fmt.wBitsPerSample === 32 || fmt.wFormatTag === 65534 && fmt.wBitsPerSample === 32 && fmt.extra.subFormat === '0300000000001000800000aa00389b71')) {
         throw '不支援的档案';
-    };
+    }
 
     if (fmt.nSamplesPerSec === rate) {
         console.log('采样率不变，已排除');
         continue;
-    };
+    }
 
     delete wav.fact;
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let data = wav.data;
     let dataResampled = child_process.execSync(`${soxr} ${fmt.nSamplesPerSec} ${rate} ${fmt.nChannels} 0 0 7 0 ${passband} ${stopband} 50 1`, { input: data, maxBuffer: Infinity });
@@ -44,4 +44,4 @@ for (let file of files) {
     wav.data = dataResampled;
     wav = writeWAV(wav);
     fs.writeFileSync(`${file}-resampled.wav`, wav);
-};
+}

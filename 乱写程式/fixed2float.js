@@ -23,7 +23,7 @@ for (let file of files) {
         depth = 32;
     } else {
         throw '不支援的档案';
-    };
+    }
 
     delete fmt.cbSize;
     delete fmt.extra;
@@ -35,7 +35,7 @@ for (let file of files) {
     let fact = wav.order.indexOf('fact');
     if (fact > -1) {
         wav.order.splice(fact, 1);
-    };
+    }
 
     let data = wav.data;
     let dataFloat;
@@ -48,7 +48,7 @@ for (let file of files) {
         dataFloat = Buffer.alloc(data.length / 3 * 4);
     } else if (depth === 32) {
         dataFloat = Buffer.alloc(data.length);
-    };
+    }
 
     let offset = 0;
     let offsetFloat = 0;
@@ -61,7 +61,7 @@ for (let file of files) {
             dataFloat.writeFloatLE(numFloat, offsetFloat);
             offset += 1;
             offsetFloat += 4;
-        };
+        }
     } else if (depth === 16) {
         while (offset < data.length) {
             let num = data.readInt16LE(offset);
@@ -69,7 +69,7 @@ for (let file of files) {
             dataFloat.writeFloatLE(numFloat, offsetFloat);
             offset += 2;
             offsetFloat += 4;
-        };
+        }
     } else if (depth === 24) {
         while (offset < data.length) {
             let num = data.readIntLE(offset, 3);
@@ -77,7 +77,7 @@ for (let file of files) {
             dataFloat.writeFloatLE(numFloat, offsetFloat);
             offset += 3;
             offsetFloat += 4;
-        };
+        }
     } else if (depth === 32) {
         while (offset < data.length) {
             let num = data.readInt32LE(offset);
@@ -85,11 +85,11 @@ for (let file of files) {
             dataFloat.writeFloatLE(numFloat, offsetFloat);
             offset += 4;
             offsetFloat += 4;
-        };
-    };
+        }
+    }
 
     wav['fmt '] = writeFmt(fmt);
     wav.data = dataFloat;
     wav = writeWAV(wav);
     fs.writeFileSync(`${file}-float.wav`, wav);
-};
+}

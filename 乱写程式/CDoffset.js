@@ -12,13 +12,13 @@ const main = (files, offset, name) => {
 
         if (!(fmt.wFormatTag === 1 && fmt.wBitsPerSample === 16 || fmt.wFormatTag === 65534 && fmt.wBitsPerSample === 16 && fmt.extra.subFormat === '0100000000001000800000aa00389b71')) {
             throw '不支援的档案';
-        };
+        }
 
         delete wav.fact;
         let fact = wav.order.indexOf('fact');
         if (fact > -1) {
             wav.order.splice(fact, 1);
-        };
+        }
 
         let data = wav.data;
         let warn;
@@ -31,9 +31,9 @@ const main = (files, offset, name) => {
             while (i < leadIn.length) {
                 if (leadIn.readUint8(i) !== 0) {
                     warn = true;
-                };
+                }
                 i += 1;
-            };
+            }
 
             data = Buffer.concat([leftover, Buffer.alloc(leadIn.length)]);
         } else if (offset < 0) {
@@ -44,21 +44,21 @@ const main = (files, offset, name) => {
             while (i < leadOut.length) {
                 if (leadOut.readUint8(i) !== 0) {
                     warn = true;
-                };
+                }
                 i += 1;
-            };
+            }
 
             data = Buffer.concat([Buffer.alloc(leadOut.length), leftover]);
-        };
+        }
 
         if (warn) {
             console.log('非零数据丢失');
-        };
+        }
 
         wav.data = data;
         wav = writeWAV(wav);
         fs.writeFileSync(`${file}-${name}.wav`, wav);
-    };
+    }
 };
 
 let files = ['CDImage'];

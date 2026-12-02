@@ -14,7 +14,7 @@
     let questions = [];
     for (let data of questionBankList_cache) {
         questions.push([data.content, parseInt(data.answer.replace(/A/gu, '1').replace(/B/gu, '2').replace(/C/gu, '4').replace(/D/gu, '8').replace(/E/gu, '16'))]);
-    };
+    }
 
     const sleep = (ms) => new Promise(resolve => setTimeout(resolve, ms));
 
@@ -28,16 +28,16 @@
                 while (option < length) {
                     if (document.getElementsByClassName('item ')[option] && answer >> option & 1) {
                         document.getElementsByClassName('item ')[option].click();
-                    };
+                    }
                     option += 1;
-                };
+                }
                 done = true;
                 break;
-            };
-        };
+            }
+        }
         if (!done) {
             alert('题库无此题。');
-        };
+        }
     };
 
     await sleep(10);
@@ -48,5 +48,5 @@
         offset === 4 ? nextExam() : nextQuestion();
         await sleep(10);
         offset += 1;
-    };
+    }
 })();

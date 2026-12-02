@@ -34,14 +34,14 @@ const av2bv = (av) => {
     let num = av;
     if (Object.prototype.toString.call(num) === '[object String]') {
         num = parseInt(num.replace(/^[Aa][Vv]/u, ''));
-    };
+    }
     if (Object.prototype.toString.call(num) !== '[object BigInt]' && !Number.isInteger(num)) {
         return err;
-    };
+    }
     num = BigInt(num);
     if (num < rangeLeft || num >= rangeRight) {
         return err;
-    };
+    }
 
     num = num + rangeRight ^ xor;
     let result = [...'BV1000000000'];
@@ -50,7 +50,7 @@ const av2bv = (av) => {
         result[i] = table[Number(num % base)];
         num /= base;
         i -= 1;
-    };
+    }
 
     [result[3], result[9]] = [result[9], result[3]];
     [result[4], result[7]] = [result[7], result[4]];
@@ -70,10 +70,10 @@ const bv2av = (bv) => {
         str = `BV1${bv}`;
     } else {
         return err;
-    };
+    }
     if (!str.match(/^[Bb][Vv]1[FcwAPNKTMug3GV5Lj7EJnHpWsx4tb8haYeviqBz6rkCy12mUSDQX9RdoZf]{9}$/u)) {
         return err;
-    };
+    }
     str = [...str];
 
     [str[3], str[9]] = [str[9], str[3]];
@@ -85,17 +85,17 @@ const bv2av = (bv) => {
         result *= base;
         result += BigInt(table.indexOf(str[i]));
         i += 1;
-    };
+    }
 
     if (result < rangeRight || result >= rangeRight * 2n) {
         return err;
-    };
+    }
 
     result = result - rangeRight ^ xor;
 
     if (result < rangeLeft) {
         return err;
-    };
+    }
 
     return `av${result}`;
 };
@@ -106,7 +106,7 @@ const av = () => {
         document.getElementById('result').innerHTML = `结果：<a href="https://www.bilibili.com/video/${result}/">${result}</a>`;
     } else {
         document.getElementById('result').innerHTML = `结果：${result}`;
-    };
+    }
 };
 
 const bv = () => {
@@ -115,19 +115,19 @@ const bv = () => {
         document.getElementById('result').innerHTML = `结果：<a href="https://www.bilibili.com/video/${result}/">${result}</a>`;
     } else {
         document.getElementById('result').innerHTML = `结果：${result}`;
-    };
+    }
 };
 
 document.getElementById('av').addEventListener('keydown', (event) => {
     if (event.keyCode === 13) {
         av();
-    };
+    }
 });
 
 document.getElementById('bv').addEventListener('keydown', (event) => {
     if (event.keyCode === 13) {
         bv();
-    };
+    }
 });
 </script>
 </body>

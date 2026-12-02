@@ -22,4 +22,4 @@ for (let chunk of dat) {
     pos.writeUInt32LE(loop);
     pos.writeUInt32LE(end, 4);
     fs.writeFileSync(`${file.substring(0, file.length - path.extname(file).length)}.pos`, pos);
-};
+}

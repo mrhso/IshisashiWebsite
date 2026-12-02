@@ -38,10 +38,10 @@ const name2baseAcc = (name) => {
             acc -= 1;
         } else if (arr[offset] === '𝄫') {
             acc -= 2;
-        };
+        }
 
         offset += 1;
-    };
+    }
 
     return [base, acc];
 };
@@ -57,13 +57,13 @@ const baseAcc2name = (base, acc) => {
     } else if (acc % 2 === -1) {
         name += '♭';
         acc += 1;
-    };
+    }
 
     let chr = '𝄪';
     if (acc < 0) {
         acc = -acc;
         chr = '𝄫';
-    };
+    }
 
     name += chr.repeat(acc / 2);
 
@@ -118,7 +118,7 @@ const qualityNumber2monzo = (quality, number) => {
         exp3 = (2 * number % 7 + 7) % 7 - 2;
     } else {
         exp3 = 7 * quality - 5 * Math.sign(quality) + ((5 * Math.sign(quality) + 2 * number) % 7 + 8) % 7 - 3;
-    };
+    }
 
     let exp2 = (number - 11 * exp3 - 1) / 7;
 
@@ -131,7 +131,7 @@ const monzo2qualityNumber = (monzo) => {
     let quality = 0;
     if (Math.abs(exp3) > 1) {
         quality = Math.floor((Math.abs(exp3) + 8) / 7) * Math.sign(exp3);
-    };
+    }
 
     let number = 7 * exp2 + 11 * exp3 + 1;
 
@@ -149,7 +149,7 @@ const name2quality = (name) => {
         return 1;
     } else if (name[0] === 'A') {
         return name.length + 1;
-    };
+    }
 };
 
 const quality2name = (quality) => {
@@ -163,7 +163,7 @@ const quality2name = (quality) => {
         return 'M';
     } else if (quality > 1) {
         return 'A'.repeat(quality - 1);
-    };
+    }
 };
 
 const monzo2jianpu = (monzo, key) => {
@@ -182,13 +182,13 @@ const monzo2jianpu = (monzo, key) => {
     } else if (accInterval % 2 === -1) {
         jianpu += '♭';
         accInterval += 1;
-    };
+    }
 
     let chr = '𝄪';
     if (accInterval < 0) {
         accInterval = -accInterval;
         chr = '𝄫';
-    };
+    }
 
     jianpu += chr.repeat(accInterval / 2);
 
@@ -198,7 +198,7 @@ const monzo2jianpu = (monzo, key) => {
     if (octInterval < 0) {
         octInterval = -octInterval;
         chr = '↓';
-    };
+    }
 
     jianpu += chr.repeat(octInterval);
 
