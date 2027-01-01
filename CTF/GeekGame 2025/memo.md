@@ -1,3 +1,4 @@
+<!-- {% raw %} -->
 # 2025「京华杯」信息安全综合能力竞赛非官方题解暨吐槽（Ishisashi 篇）
 ## 第一阶段
 ### \[Tutorial\] 签到
@@ -1117,3 +1118,4 @@ flag{M4Y_7h3_7orch_a7t4cK5_bU7_GR0UND_Tru7H_s74Nd5_S7i11!}\n
 ![](img/Snipaste_2025-10-27_09-08-40.png)
 
 ![](img/Image_1434250542101948.png)
+<!-- {% endraw %} -->
